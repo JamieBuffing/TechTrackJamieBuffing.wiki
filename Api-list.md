@@ -6,5 +6,5 @@ Deze API's zijn allebei van Steam.
 - [https://shared.akamai.steamstatic.com](https://shared.akamai.steamstatic.com)
 
 De bovenste (api.steampowered) vereist ook een API_KEY.<br>
-De middelste is openbaar maar naar mijn bevindingen wel gelimiteerd.<br>
-De onderste is ook openbaar, daar ben ik nog geen limiet tegen gekomen maar daar haal ik maar op 1 slide wat afbeeldingen uit.
+De middelste (store.steampowered) is openbaar maar naar mijn bevindingen wel gelimiteerd.<br>
+De onderste (shared.akamai.steamstatic) is ook openbaar, daar ben ik nog geen limiet tegen gekomen maar daar haal ik maar op 1 slide wat afbeeldingen uit.
