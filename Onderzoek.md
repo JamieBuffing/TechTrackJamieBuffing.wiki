@@ -6,20 +6,27 @@
 Ik heb voor mijn pagina voor een groot deel de huisstijl van steam aangehouden.<br>
 Hiervoor heb ik de volgende dingen opgezocht.<br>
 **De kleuren**
-- **Kleur 1 — #171a21**  
-  <svg width="30" height="20"><rect width="30" height="20" fill="#171a21" /></svg>
+- **Kleur 1 — `#171a21`**  
+<img width="50" height="50" alt="Kleur 1" src="https://github.com/user-attachments/assets/49feab46-309d-4f90-9e43-600623d7b604" />
 
-- **Kleur 2 — #66c0f4**  
-  <svg width="30" height="20"><rect width="30" height="20" fill="#66c0f4" /></svg>
 
-- **Kleur 3 — #1b2838**  
-  <svg width="30" height="20"><rect width="30" height="20" fill="#1b2838" /></svg>
+- **Kleur 2 — `#66c0f4`**  
+<img width="50" height="50" alt="Kleur 2" src="https://github.com/user-attachments/assets/968f0804-b722-496a-a9ce-9dc7ce003655" />
 
-- **Kleur 4 — #2a475e**  
-  <svg width="30" height="20"><rect width="30" height="20" fill="#2a475e" /></svg>
 
-- **Kleur 5 — #c7d5e0**  
-  <svg width="30" height="20"><rect width="30" height="20" fill="#c7d5e0" /></svg>
+- **Kleur 3 — `#1b2838`**  
+<img width="50" height="50" alt="Kleur 3" src="https://github.com/user-attachments/assets/95e548f6-ce46-4a2e-8f46-10b1eadf3b39" />
+
+
+- **Kleur 4 — `#2a475e`**  
+<img width="50" height="50" alt="Kleur 4" src="https://github.com/user-attachments/assets/912d368a-e246-4afc-9c63-da2f252e369e" />
+
+
+
+- **Kleur 5 — `#c7d5e0`**  
+<img width="50" height="50" alt="Kleur 5" src="https://github.com/user-attachments/assets/722e6efa-d61d-42a4-9586-bd8dac986a3a" />
+
+
 
 
 ## User testing
