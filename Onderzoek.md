@@ -94,6 +94,24 @@ Tijdens de les van 19-11 hebben we het de volgende code review gedaan.<br>
     <th colspan="2" align="center">Code review</th>
   </tr>
   <tr>
+    <td>
+<img width="100%" height="auto" alt="TT202526-Peer feedback - Google Documenten-1" src="https://github.com/user-attachments/assets/ebd69ca9-305c-4647-8d74-ac0f16471fa3" />
+</td>
+<td>
+<img width="100%" height="auto" alt="TT202526-Peer feedback - Google Documenten-2" src="https://github.com/user-attachments/assets/77f991e5-f6ea-409f-b66b-6cdb0fcf1306" />
+</td>    
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="https://github.com/user-attachments/files/23630302/TT202526-Peer.feedback.-.Google.Documenten.pdf">
+        codeReviewFayaaz.pdf
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <th colspan="2" align="center">Bevindingen</th>
+  </tr>
+  <tr>
     <td>Is alle code geschreven in ES6, d3 en Svelte?</td>
     <td>Jazeker, alle code is logisch opgebouwd en gesorteerd voor overzichtelijkheid.</td>
   </tr>
