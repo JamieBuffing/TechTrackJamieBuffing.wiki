@@ -2,9 +2,11 @@
 ## D3
 
 
+***
 ## Svelte
 
 
+***
 ## De huisstijl
 ### Steam huisstijl
 Ik heb voor mijn pagina voor een groot deel de huisstijl van steam aangehouden.<br>
@@ -33,6 +35,7 @@ Hiervoor heb ik de volgende dingen opgezocht.<br>
 
 
 
+***
 ## User testing
 Tijdens de les van 17-11 hebben we het de volgende user test gedaan.<br>
 <table>
@@ -84,9 +87,7 @@ Tijdens de les van 17-11 hebben we het de volgende user test gedaan.<br>
   </tr>
 </table>
 
-
-
-
+***
 ## Code review
 Tijdens de les van 19-11 hebben we het de volgende code review gedaan.<br>
 <table>
