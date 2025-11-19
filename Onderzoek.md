@@ -88,3 +88,46 @@ Tijdens de les van 17-11 hebben we het de volgende user test gedaan.<br>
 
 
 ## Code review
+Tijdens de les van 19-11 hebben we het de volgende code review gedaan.<br>
+<table>
+  <tr>
+    <th colspan="2" align="center">Code review</th>
+  </tr>
+  <tr>
+    <td>Is alle code geschreven in ES6, d3 en Svelte?</td>
+    <td>Jazeker, alle code is logisch opgebouwd en gesorteerd voor overzichtelijkheid.</td>
+  </tr>
+  <tr>
+    <td>Respecteert de code onze conventies? (named functions of arrow functions, vormgeving in css, of, bij data dependency, in d3)</td>
+    <td>Ja heel veel respect.</td>
+  </tr>
+  <tr>
+    <td>Wordt de code toegelicht door middel van comments?</td>
+    <td>Ja, de code wordt netjes per line uitgelegd door middel van comments.</td>
+  </tr>
+  <tr>
+    <td>Hoe is de kwaliteit van de naamgeving van variabelen en functies, is het duidelijk wat hun rol is in de code?</td>
+    <td>Top, ik ben een fan van _ :) kies alleen wel een schrijfWijze. 🙂</td>
+  </tr>
+  <tr>
+    <td>Kan reviewer in de code vinden:<br>
+      - Data fetching<br>
+      - Hoe de UI wordt opgebouwd<br>
+      - Hoe de charts worden opgebouwd?
+</td>
+    <td>
+      Data fetching gevonden, alles netjes per file per fetch.<br>
+      UI d.m.v. hoofdlayout (slide), content kwam uit component.<br>
+      Met d3 netjes en overzichtelijk, inclusief SVG-verwerking.
+    </td>
+  </tr>
+  <tr>
+    <td>Zou de reviewer bereid zijn om de verantwoordelijkheid over dit project over te nemen in geval van nood?</td>
+    <td>Ja maar liever niet, de code is voor mij te uitgebreid.</td>
+  </tr>
+  <tr>
+    <td>Heeft reviewer tips over de code?</td>
+    <td>Kijk voor extra comments bij je fetch, omdat daar veel moeilijke dingen gebeuren.</td>
+  </tr>
+</table>
+
