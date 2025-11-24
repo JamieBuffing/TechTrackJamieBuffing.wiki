@@ -1,0 +1,1 @@
+# Hier heb ik het kort over een stuk code dat ik niet zelf heb geschreven.
