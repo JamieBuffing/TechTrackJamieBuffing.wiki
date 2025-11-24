@@ -10,12 +10,7 @@ Wat heb ik gedaan aan de naamgeving.
 - Ik wil proberen om het op te bouwen uit **[wat is het component]**-**[Specificeren]** Bijvoorbeeld **buttonSteam**
 <br>
 
-Maar ik heb wel 2 uitzonderingen.
-
-Als eerst:
-.attr('id', `avatar-${p.steamid}`)
-
-Hier gaat het over de avatar van gebruikers die opgeslagen moeten worden maar omdat de steamid een string aan nummers is wil ik niet avatar76561198413110180 Dan vind ik het netter om neer te zetten avatar-76561198413110180
+Maar ik heb wel een uitzondering.
 
 Ik bouw mijn project op in slides op 1 .svelte pagina<br>
 Maar de slide heb ik naamgegeven door **slide1, slide2 slide3** enz. enz.<br>
