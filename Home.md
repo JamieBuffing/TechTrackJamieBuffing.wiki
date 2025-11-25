@@ -1,16 +1,42 @@
-Welkom op mijn wiki voor mijn d3 svelte project "Steam Story"
+# Steam Story — Visualisatie van mijn Steamgegevens
 
-In deze wiki zal ik alles vertellen van mijn oorspronkelijke idee tot de uitvoering en de specifieke keuzes die ik gemaakt heb.
+Welkom bij de documentatie van **Steam Story**, een interactieve datavisualisatie gebouwd met  
+**Svelte**, **D3** en de **Steam API**.  
+Het doel van dit project is om dynamisch Steam-profielen op een begrijpelijke, visuele manier te presenteren.
 
-Ik heb de volgende opbouw van mijn wiki
+---
 
-| Wat vertel ik | Pagina |
-| ------ | ------ |
-| In home heet ik jullie welkom op mijn wiki. | [Home](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki)|
-| Hier vertel ik over de API's die ik gebruik. | [Api list](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki/Api-list) |
-| Hier praat ik over alle coding standaards en mogelijke uitzonderingen. | [Coding standards](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki/Coding-standards) |
-| In AI gebruik vertel ik over hoe ik AI heb gebruik. | [Gebruik van AI](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki/Gebruik-van-AI) |
-| Een redelijk stuk code dat ik niet zelf heb geschreven. | [Niet mijn code](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki/Niet-mijn-code) |
-| Hier laat ik zien welk onderzoek ik heb gedaan. | [Onderzoek](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki/Onderzoek) |
-| Hier laat ik een uitgelichte ontwerpkeuze zien | [Uitgelichte ontwerpkeuze](https://github.com/JamieBuffing/TechTrackJamieBuffing/wiki/Uitgelichte-ontwerpkeuze) |
+## 🎯 Doel van het project
+Met Steam Story onderzoek ik hoe ik complexe data kan verwerken, visualiseren en presenteren door:
+- API-data op te halen en bruikbaar te maken  
+- Visualisaties te ontwerpen die inzicht geven in mijn speelgedrag 
+- Onderzoek te doen naar visualisatietechnieken en ontwerpkeuzes 
+- En om alles werkend te houden met dynamische data 
 
+---
+
+## 📚 Wat vind je in deze wiki?
+
+### 🔧 Techniek & Implementatie
+- **[[Het werken met de data]]** – hoe ruwe Steam-data wordt verwerkt  
+- **[[Api list]]** – documentatie van alle gebruikte API’s  
+- **[[Coding standards]]** – ontwikkelafspraken & structuur  
+- **[[Niet mijn code]]** – externe fragmenten die ik gebruikt heb  
+
+### 🔍 Onderzoek & Proces
+- **[[Onderzoek]]** – mijn design- en technische verkenning  
+- **[[Uitgelichte ontwerpkeuze]]** – belangrijke keuze en motivatie  
+- **[[Gebruik van AI]]** – hoe en waarvoor AI is ingezet  
+
+---
+
+## 🛠 Gebruikte technologieën
+- **Svelte** – component-based front-end  
+- **D3** – grafieken & interactieve visualisaties  
+- **Steam API** – data over games, playtime en achievements  
+- **Vite** – snelle bundler / development server  
+
+---
+
+## 👤 Auteur
+Dit project is gemaakt door **Jamie Buffing** voor het vak *Tech Track* aan de HvA.
