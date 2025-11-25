@@ -1,394 +1,312 @@
-# De data per slide — Volledig Overzicht
 
-In dit document staat per slide exact:
+# Het werken met de data — per slide
 
-- hoe de data binnenkomt (Steam API, SvelteKit route),
-- hoe de data wordt verwerkt (`+server.js`),
-- hoe de output eruitziet (JSON-format),
-- hoe de slide component het gebruikt.
+Op deze pagina laat ik per slide zien hoe de data door mijn applicatie gaat:
+
+1. Hoe de data ruw binnenkomt  
+2. Wat er met de data gebeurt (in woorden)  
+3. Hoe de data er uiteindelijk uitziet als de slide ermee werkt  
 
 ---
 
-# Slide 1 — Start / Profiel & SteamID
+## Slide 1 – Profiel
 
-## Input
+### 1. Ruwe data (voorbeeld)
 
-**Bronnen:**
-- Steam login: `src/routes/auth/steam/+server.js`
-- Preset IDs: `src/lib/presetSteamIds.js`
-- Steam Web API: `ISteamUser/GetPlayerSummaries`
-- Route: `src/routes/api/profile/+server.js`
-
-### Preset Steam-IDs
-```js
-export const presetSteamIds = [
-  { label: 'JamieB2005', id: '76561198413110180' },
-  { label: 'Than',        id: '76561198099044122' },
-  { label: 'Rival',       id: '76561199109604459' },
-  { label: 'Daveyb2005',  id: '76561198302269740' }
-];
+```json
+{
+  "steamId": "76561198413110180",
+  "personaname": "Jamie",
+  "avatarfull": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/...",
+  "profileurl": "https://steamcommunity.com/profiles/76561198413110180",
+  "loccountrycode": "NL",
+  "timecreated": 1504212345
+}
 ```
 
-### Ruwe Steam API data
+### 2. Wat er met de data gebeurt
+
+- Ruwe profieldata wordt vertaald naar UI-informatie.  
+- Alleen relevante velden worden behouden.  
+- Tijdstempels worden leesbaar gemaakt.
+
+### 3. Uiteindelijke data voor de slide
+
+```json
+{
+  "steamId": "76561198413110180",
+  "name": "Jamie",
+  "avatar": "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/avatars/...",
+  "profileUrl": "https://steamcommunity.com/profiles/76561198413110180",
+  "country": "NL",
+  "memberSinceYear": 2017
+}
+```
+
+---
+
+## Slide 2 – Top 5 meest gespeelde games
+
+### 1. Ruwe data (voorbeeld)
+
 ```json
 {
   "response": {
-    "players": [
-      {
-        "steamid": "76561198413110180",
-        "personaname": "Jamie",
-        "avatarfull": "https://.../avatar.jpg",
-        "communityvisibilitystate": 3
-      }
+    "game_count": 42,
+    "games": [
+      { "appid": 250820, "name": "SteamVR", "playtime_forever": 59790 },
+      { "appid": 244210, "name": "Assetto Corsa", "playtime_forever": 12345 }
     ]
   }
 }
 ```
 
-## Verwerking in `/api/profile/+server.js`
+### 2. Wat er met de data gebeurt
 
-1. Haalt steamid op  
-2. Roept `getPlayerSummaries` aan  
-3. Stuurt `{ steamid, player }` terug
+- Speeltijd wordt omgerekend naar uren.  
+- Games worden gesorteerd op speeltijd.  
+- Alleen de top 5 blijft over.
 
-### Output
+### 3. Uiteindelijke data voor de slide
+
+```json
+[
+  { "appid": 250820, "name": "SteamVR", "hours": 998 },
+  { "appid": 244210, "name": "Assetto Corsa", "hours": 206 }
+]
+```
+
+---
+
+## Slide 3 – Genres & speelverdeling
+
+### 1. Ruwe data (voorbeeld)
+
+```json
+[
+  { "appid": 244210, "name": "Assetto Corsa", "genres": ["Racing", "Simulation"], "playtime_forever": 12345 },
+  { "appid": 250820, "name": "SteamVR", "genres": ["Utilities"], "playtime_forever": 59790 }
+]
+```
+
+### 2. Wat er met de data gebeurt
+
+- Speeltijd per genre wordt berekend.  
+- Percentages worden bepaald.  
+- Alle genres worden samengevoegd in één lijst.
+
+### 3. Uiteindelijke data voor de slide
+
+```json
+[
+  { "genre": "Racing", "totalHours": 206, "percentage": 15 },
+  { "genre": "Simulation", "totalHours": 206, "percentage": 15 },
+  { "genre": "Utilities", "totalHours": 998, "percentage": 70 }
+]
+```
+
+---
+
+## Slide 4 – Achievement progress per game
+
+### 1. Ruwe data (voorbeeld)
+
+**Games om te kiezen**
+
+```json
+[
+  { "appid": 244210, "name": "Assetto Corsa" },
+  { "appid": 570, "name": "Dota 2" }
+]
+```
+
+**Achievements van speler**
+
+```json
+[
+  { "apiname": "AC_ONEHUNDRED", "achieved": 1, "unlocktime": 1509179378 },
+  { "apiname": "AC_TIMEATTACK_10", "achieved": 0, "unlocktime": 0 }
+]
+```
+
+**Achievement meta-data**
+
+```json
+[
+  { "name": "AC_ONEHUNDRED", "displayName": "Drive 100 km", "description": "Complete 100 km", "icon": "https://...", "icongray": "https://..." }
+]
+```
+
+### 2. Wat er met de data gebeurt
+
+- Achievements worden gekoppeld aan meta-data.  
+- Percentage behaald wordt berekend.  
+- Data wordt gesplitst in unlocked en locked.
+
+### 3. Uiteindelijke data voor de slide
+
 ```json
 {
-  "steamid": "76561198413110180",
-  "player": {
-    "steamid": "76561198413110180",
-    "personaname": "Jamie",
-    "avatarfull": "https://.../avatar.jpg",
-    "communityvisibilitystate": 3
+  "selectedGame": { "appid": 244210, "name": "Assetto Corsa" },
+  "total": 200,
+  "unlockedCount": 12,
+  "percentage": 6,
+  "unlocked": [
+    {
+      "name": "AC_ONEHUNDRED",
+      "title": "Drive 100 km",
+      "description": "Complete 100 km",
+      "icon": "https://...",
+      "unlockedAt": "2017-10-28T12:29:38Z"
+    }
+  ],
+  "locked": [
+    { "name": "AC_TIMEATTACK_10", "title": "Time Attack Master", "description": "Complete 10 events", "icongray": "https://..." }
+  ]
+}
+```
+
+---
+
+## Slide 5 – Friends stats
+
+### 1. Ruwe data (voorbeeld)
+
+```json
+[
+  { "steamId": "76561198000000001", "personaname": "Friend One", "commonGames": 12, "totalPlaytimeTogether": 3456 }
+]
+```
+
+### 2. Wat er met de data gebeurt
+
+- Gezamenlijke uren worden omgerekend.  
+- Ranking wordt bepaald.  
+
+### 3. Uiteindelijke data
+
+```json
+[
+  { "name": "Friend One", "commonGames": 12, "hoursTogether": 58 }
+]
+```
+
+---
+
+## Slide 6 – Top games + achievement overview
+
+### 1. Ruwe data (voorbeeld)
+
+```json
+[
+  { "appid": 244210, "name": "Assetto Corsa", "playtime_forever": 12345 }
+]
+```
+
+**Achievement-samenvatting**
+
+```json
+[
+  { "appid": 244210, "total": 200, "unlocked": 12 }
+]
+```
+
+### 2. Wat er met de data gebeurt
+
+- Speeltijd omgerekend naar uren.  
+- Achievements percentage berekend.  
+- Koppelen per game.
+
+### 3. Uiteindelijke data
+
+```json
+[
+  { "appid": 244210, "name": "Assetto Corsa", "hours": 206, "achievementPercentage": 6 }
+]
+```
+
+---
+
+## Slide 7 – Hidden gems
+
+### 1. Ruwe data (voorbeeld)
+
+```json
+[
+  { "appid": 123, "name": "Indie Racer", "playtime_forever": 30, "globalPlaytimeAverage": 600, "metacriticScore": 88 }
+]
+```
+
+### 2. Wat er met de data gebeurt
+
+- Games met hoge wereldscore maar lage persoonlijke speeltijd worden gezocht.
+
+### 3. Uiteindelijke data
+
+```json
+[
+  { "appid": 123, "name": "Indie Racer", "hoursPlayed": 1, "reason": "Hoge wereldwijde waardering, weinig door jou gespeeld" }
+]
+```
+
+---
+
+## Slide 8 – Library value
+
+### 1. Ruwe data (voorbeeld)
+
+```json
+[
+  { "appid": 244210, "name": "Assetto Corsa", "priceFinal": 499, "currency": "EUR", "owned": true }
+]
+```
+
+### 2. Wat er met de data gebeurt
+
+- Prijs omgerekend naar euro's.  
+- Totale bibliotheekwaarde berekend.
+
+### 3. Uiteindelijke data
+
+```json
+{
+  "totalGames": 42,
+  "totalValue": 350.75,
+  "games": [
+    { "name": "Assetto Corsa", "price": 4.99, "hoursPlayed": 206 }
+  ]
+}
+```
+
+---
+
+## Slide 9 – Simple owned games
+
+### 1. Ruwe data (voorbeeld)
+
+```json
+{
+  "response": {
+    "games": [
+      { "appid": 244210, "name": "Assetto Corsa", "playtime_forever": 12345 },
+      { "appid": 250820, "name": "SteamVR", "playtime_forever": 59790 }
+    ]
   }
 }
 ```
 
-## Gebruik in slide
-`src/lib/slides/slide1.svelte`
+### 2. Wat er met de data gebeurt
+
+- Speeltijd wordt omgezet naar uren.  
+- Lijst wordt versimpeld.
+
+### 3. Uiteindelijke data
+
+```json
+[
+  { "appid": 244210, "name": "Assetto Corsa", "hours": 206 },
+  { "appid": 250820, "name": "SteamVR", "hours": 998 }
+]
+```
 
 ---
-
-# Slide 2 — Top Games
-
-## Input
-Steam API: `IPlayerService/GetOwnedGames`  
-Route: `src/routes/api/top-games/+server.js`
-
-### Ruwe data
-```json
-{
-  "appid": 570,
-  "name": "Dota 2",
-  "playtime_forever": 12345
-}
-```
-
-## Verwerking
-
-- sorteert op speeltijd  
-- neemt top 5  
-- zet minuten → uren  
-- maakt eenvoudig object per game  
-
-### Output
-```json
-{
-  "steamid": "76561198413110180",
-  "topGames": [
-    {
-      "appid": 570,
-      "name": "Dota 2",
-      "minutes": 12345,
-      "hours": 205.8,
-      "value": 205.8
-    }
-  ]
-}
-```
-
-## Gebruik
-Slides:  
-`slide2.svelte` → donut + bar chart
-
----
-
-# Slide 3 — Genres
-
-## Input
-- Owned games  
-- Store API genres via `getStoreDetails`  
-- Route: `src/routes/api/genres/+server.js`
-
-### Store-genre
-```json
-{
-  "steam_appid": 570,
-  "genres": [{ "id": "1", "description": "Action"}]
-}
-```
-
-## Verwerking
-
-- haalt store-genre per game  
-- optelt uren per genre  
-- berekent percentage  
-- sorteert top 12  
-
-### Output
-```json
-{
-  "genre": "Action",
-  "hours": 210.4,
-  "percentage": 48.7,
-  "games": [
-    { "name": "Dota 2", "hours": 205.8 },
-    { "name": "CS2", "hours": 4.6 }
-  ]
-}
-```
-
-## Gebruik
-`slide3.svelte` + `slide3.1.svelte`
-
----
-
-# Slide 4 — Achievements Percentage
-
-## Input
-- `GetSchemaForGame`
-- `GetPlayerAchievements`
-- Route: `src/routes/api/achievements/+server.js`
-
-### Achievement entry
-```json
-{
-  "apiName": "WIN_100_GAMES",
-  "displayName": "Veteran",
-  "description": "Win 100 matches.",
-  "achieved": true,
-  "icon": "https://.../icon.jpg",
-  "unlocktime": 1700000000
-}
-```
-
-## Verwerking
-Matcht schema + player data → berekent percentage
-
-### Output
-```json
-{
-  "steamid": "76561198413110180",
-  "appid": "570",
-  "total": 150,
-  "unlocked": 40,
-  "percentage": 26.7,
-  "achievements": [ ... ]
-}
-```
-
-## Gebruik
-`slide4.svelte` + `slide4.1.svelte` (RadialProgress)
-
----
-
-# Slide 5 — Vrienden Vergelijking
-
-## Input
-- `GetFriendList`
-- `GetOwnedGames`
-- `GetPlayerSummaries`
-- Route: `src/routes/api/friends-stats/+server.js`
-
-## Verwerking
-
-Per vriend:
-```json
-{
-  "steamid": "7656...",
-  "personaname": "FriendOne",
-  "avatar": "https://.../avatar.jpg",
-  "totalGames": 200,
-  "totalHours": 600.5,
-  "recentHours": 8.0,
-  "isSelf": false
-}
-```
-
-### Output
-```json
-{
-  "steamid": "76561198413110180",
-  "friendsCount": 12,
-  "players": [ ... ]
-}
-```
-
-## Gebruik
-`slide5.svelte` + `slide5.1.svelte` (D3 scatterplot)
-
----
-
-# Slide 6 — Achievement Tijdlijn
-
-## Input
-Zelfde API data als Slide 4.
-
-## Verwerking (in component)
-`slide6.1.svelte`:
-
-- filtert achievements met `achieved === true`
-- zet `unlocktime` om naar Date  
-- sorteert op datum  
-- maakt D3 tijdlijn  
-
-## Gebruik
-`src/lib/slides/slide6.svelte`
-
----
-
-# Slide 7 — Hidden Gems
-
-## Input
-- Owned games  
-- Review summary via `getReviewSummary`  
-- Route: `src/routes/api/hidden-gems/+server.js`
-
-### Review summary
-```json
-{
-  "reviewScore": 9,
-  "reviewScoreDesc": "Overweldigend positief",
-  "totalReviews": 15000,
-  "positiveRatio": 96
-}
-```
-
-## Verwerking
-Berekent `gemScore` op basis van:
-
-- jouw uren  
-- review score  
-- aantal reviews  
-- positive ratio  
-
-### Output
-```json
-{
-  "steamid": "76561198413110180",
-  "gems": [
-    {
-      "appid": 12345,
-      "name": "Indie Gem",
-      "hours": 2.5,
-      "steamRating": {
-        "reviewScore": 9,
-        "reviewScoreDesc": "Overweldigend positief",
-        "totalReviews": 15000,
-        "positiveRatio": 96
-      },
-      "gemScore": 87
-    }
-  ]
-}
-```
-
-## Gebruik
-`slide7.svelte` + `slide7.1.svelte`
-
----
-
-# Slide 8 — Library Waarde
-
-## Input
-- Owned games  
-- Store API price info  
-- Route: `src/routes/api/library-value/+server.js`
-
-### Per game
-```json
-{
-  "appid": 570,
-  "name": "Dota 2",
-  "price": 19.99,
-  "currency": "EUR",
-  "genre": "Action",
-  "hours": 205.8
-}
-```
-
-## Verwerking
-
-- totale waarde  
-- genre waarde  
-- duurste games  
-
-### Output
-```json
-{
-  "steamid": "76561198413110180",
-  "currency": "EUR",
-  "totalValue": 1234.56,
-  "gamesPricedCount": 80,
-  "totalOwnedCount": 156,
-  "genres": [
-    { "genre": "Action", "value": 400.0, "count": 25, "percentage": 32.4 }
-  ],
-  "mostExpensive": [
-    { "appid": 11111, "name": "AAA Game", "price": 69.99, "hours": 10.0 }
-  ]
-}
-```
-
-## Gebruik
-`slide8.svelte` + `slide8.1.svelte`
-
----
-
-# Slide 9 — Speeluniversum (Bubblediagram)
-
-## Input
-Route: `src/routes/api/owned-games-simple/+server.js`
-
-### Per game
-```json
-{
-  "appid": 570,
-  "name": "Dota 2",
-  "hours": 205.8
-}
-```
-
-## Verwerking
-
-- alleen games > 10 uur  
-- sorteert op uren  
-
-### Output
-```json
-{
-  "steamid": "76561198413110180",
-  "totalGames": 156,
-  "withPlaytime": 80,
-  "games": [
-    { "appid": 570, "name": "Dota 2", "hours": 205.8 }
-  ]
-}
-```
-
-## Gebruik
-`slide9.svelte` + `slide9.1.svelte` (D3 force simulation)
-
----
-
-# Samenvatting
-
-```
-Steam API
-→ SvelteKit API routes
-→ JSON output
-→ Slide componenten
-→ Visualisaties
-```
-
-Dit bestand beschrijft de volledige datastroom van al je 9 slides, gebaseerd op de echte code in je repo.
