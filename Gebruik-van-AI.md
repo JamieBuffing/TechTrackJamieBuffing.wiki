@@ -1,11 +1,36 @@
-# AI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ChatGPT
-Ik heb AI veel gebruikt tijdens het maken van mijn project.<br>
-Maar in mijn code staat niks dat direct is gekopieerd uit een AI chat.<br>
-De manier hoe ik het gebruikt heb ik als volgt.
-1. Als eerst ben ik mijn idee gaan pitchen tegen ChatGPT
-2. Daarna heb ik gevraagd om verschillende grafieken te maken met d3 **die ik daarna ben gaan herschrijven en verbeteren**.
-3. Ook heb ik met enige regelmaat aan ChatGPT gevraagd of hij mijn code kan reviewen.
-4. En uiteraard ben ik errors en foutmeldingen gaan debuggen met ChatGPT
+# Gebruik van AI
 
+Tijdens dit project heb ik AI-tools gebruikt als ondersteunend hulpmiddel, maar nooit als vervanging voor mijn eigen werk.
 
-#### **Tussen alle stappen zit uiteraard heel veel zelfstandig werk, maar dit is alles met AI**
+---
+
+## 🎯 Doelen van AI-gebruik
+- Hulp bij het formuleren van ideeën  
+- Uitleg over complexe concepten (Svelte, D3, API’s)  
+- Suggesties voor codeoptimalisatie  
+- Verbeteren van taalgebruik en wiki  
+- helpen met commenten omdat het veel werk was 🫣
+
+---
+
+## 🚫 Wat AI niet heeft gedaan
+- Geen complete componenten geschreven  
+- Geen ontwerpkeuzes bepaald  
+- Geen data-aggregaties of visualisaties autonoom ontwikkeld  
+- Geen projectstructuur opgezet  
+
+---
+
+## 🔍 Transparantie
+Elk stuk code, ontwerpbesluit of visualisatie is door mij gecontroleerd, herschreven en geïntegreerd in de uiteindelijke oplossing.
+
+---
+
+## 📌 Verantwoorde inzet
+AI is gebruikt als:
+- Leren  
+- Verduidelijken  
+- Inspiratie  
+- Verbetering van documentatie  
+
+Niet als automatische codegenerator of productiebron.
