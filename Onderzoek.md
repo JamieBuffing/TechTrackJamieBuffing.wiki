@@ -11,7 +11,7 @@ D3.js is een krachtige data‑visuele JavaScript‑library waarmee je volledige 
 
 ### ✔ Wat kan ik met D3?
 - Flexibele en krachtige data‑visualisaties  
-- Volledige controle over SVG/Canvas  
+- Volledige controle over SVG  
 - Veel documentatie en voorbeelden  
 - Perfect voor radial charts, progress-indicators en filtering
 
@@ -37,11 +37,8 @@ Dit maakt het extreem snel en erg prettig om mee te werken.
 - Super snelle reactiviteit zonder virtual DOM  
 - Minder code → overzichtelijkere componenten  
 - Perfect voor interactieve dashboards  
-- Bindings & stores zijn eenvoudig en direct
 
 ### ❗ Nadelen
-- Kleinere community dan React  
-- Minder plug‑and‑play libraries  
 - Sommige documentatie is verspreid
 
 ### 🔍 Wat ik onderzocht
@@ -61,7 +58,6 @@ Voor het project heb ik gekeken naar de ontwerp-richtlijnen van de opleiding:
 - Kleurgebruik en toegankelijkheid  
 - Opbouw van UI‑patronen  
 - Consistente component‑structuur  
-- Responsive grid-indeling
 
 ### 🔍 Belangrijke keuzes
 - Donkere UI in lijn met “dashboardstijl”  

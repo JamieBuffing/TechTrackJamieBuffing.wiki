@@ -18,7 +18,7 @@ Ik gebruik overal **camelCase** voor namen in mijn code. Dat betekent:
 
 Voor componenten probeer ik een duidelijke opbouw te gebruiken:
 
-> **[wat is het]**-**[specificatie]**  
+> **[wat is het]****[Specificatie]**  
 > Bijvoorbeeld: `buttonSteam`
 
 Zo kun je aan de naam zien wat voor soort component het is en waar het voor bedoeld is.
@@ -118,8 +118,8 @@ Voordelen:
 Alle API-calls zitten in één bestand (`steamApi.js`), waardoor ik:
 
 - dezelfde basislogica kan hergebruiken (bijv. error-handling, parsing)  
-- niet overal opnieuw dezelfde fetch-structuur hoef te schrijven  
-- snel een nieuw endpoint kan toevoegen met eenzelfde patroon
+- niet overal opnieuw dezelfde fetch hoef te schrijven  
+- snel een nieuw endpoint kan toevoegen
 
 ---
 

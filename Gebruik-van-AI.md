@@ -1,6 +1,6 @@
 # Gebruik van AI
 
-Tijdens dit project heb ik AI-tools gebruikt als ondersteunend hulpmiddel, maar nooit als vervanging voor mijn eigen werk.
+Tijdens dit project heb ik AI-tools gebruikt als hulpmiddel, maar nooit als vervanging voor mijn eigen werk.
 
 ---
 
@@ -8,15 +8,16 @@ Tijdens dit project heb ik AI-tools gebruikt als ondersteunend hulpmiddel, maar 
 - Hulp bij het formuleren van ideeën  
 - Uitleg over complexe concepten (Svelte, D3, API’s)  
 - Suggesties voor codeoptimalisatie  
-- Verbeteren van taalgebruik en wiki  
-- helpen met commenten omdat het veel werk was 🫣
+- Verbeteren van taalgebruik
+- Helpen met opzeten van de wiki 
+- Helpen met commenten omdat het veel werk was 🫣
 
 ---
 
 ## 🚫 Wat AI niet heeft gedaan
 - Geen complete componenten geschreven  
 - Geen ontwerpkeuzes bepaald  
-- Geen data-aggregaties of visualisaties autonoom ontwikkeld  
+- Geen definitieve visualisaties gemaakt  
 - Geen projectstructuur opgezet  
 
 ---

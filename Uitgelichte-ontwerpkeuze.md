@@ -1,25 +1,25 @@
 # Technische keuze — Eén component met meerdere slides i.p.v. losse schermen
 
-Voor mijn dashboard moest ik meerdere visualisaties presenteren die samen één geheel vormen.  
-Daarom moest ik een fundamentele keuze maken in hoe ik dit structureel wilde opbouwen:
+Voor mijn dashboard wou ik meerdere visualisaties presenteren die samen een geheel worden.  
+Daarom moest ik een keuze maken in hoe ik dit wou opbouwen:
 
-> **“Gebruik ik losse componenten/schermen die van elkaar gescheiden zijn,  
-> of bouw ik één grote component waarin alle slides achter elkaar bestaan?”**
+> **Gebruik ik losse componenten/schermen die van elkaar gescheiden zijn,  
+> of bouw ik één grote component waarin alle slides achter elkaar bestaan?**
 
-Deze keuze heeft invloed op performance, state-management, duidelijkheid in de UI en onderhoudbaarheid.
+Deze keuze heeft invloed op snelheid, stabiliteit, duidelijkheid in de simpliciteit.
 
 ---
 
 ## 🔎 Onderzoeksvraag
 
-**“Welke structuur werkt het beste voor een doorlopend dashboard met veel datavisualisaties:  
-meerdere losse componenten met eigen state, of één component met een gecontroleerde slide-navigatie?”**
+**Welke structuur werkt het beste voor een dashboard met veel datavisualisaties:  
+meerdere losse componenten, of een component met een gecontroleerde slide-navigatie?**
 
 ---
 
 ## 🧪 Onderzoeksmethode
 
-Ik heb twee benaderingen getest:
+Ik heb twee benaderingen bekeken:
 
 ### Variant A — Losse schermen / losse componenten
 Elke visualisatie staat in een apart component.  
@@ -43,12 +43,11 @@ en state bepaalt welke slide zichtbaar is.
 
 Ik heb gekeken naar:
 
-- **State-behoud**  
-- **Performance**  
+- **Snelheid**  
+- **Stabiliteit**  
 - **Flow en ervaring voor de gebruiker**  
 - **Herbruikbaarheid van data**  
-- **Complexiteit van code**  
-- **Samenhang en consistentie van layout**
+- **Simpliciteit**
 
 ---
 
@@ -62,9 +61,8 @@ Ik heb gekeken naar:
 - Makkelijk herbruikbaar  
 
 **Nadelen**
-- Je verliest “context” tussen onderdelen  
 - Data moet vaker opnieuw geladen worden  
-- Navigatie voelt versnipperd  
+- Elke pagina moet los laden
 - Layout verschilt sneller per onderdeel  
 - Overgangen zijn minder vloeiend  
 - Alle state moet gedeeld worden via stores of props → meer complexiteit
@@ -76,15 +74,13 @@ Ik heb gekeken naar:
 **Voordelen**
 - **Alle data blijft in memory**  
 - **Vloeiende overgangen** tussen slides  
-- Dashboard voelt als één verhaal  
-- Geen dubbele fetch-calls  
-- Perfect voor scenario’s waar je telkens “door” wil naar de volgende visualisatie  
-- Minder state-management nodig (alles is lokaal beschikbaar)
+- Dashboard voelt als een verhaal  
+- Perfect voor scenario’s waar je elke keer door wil naar de volgende visualisatie  
+- Minder state-management nodig
 
 **Nadelen**
-- Component kan groter worden  
-- Je moet navigatiesturing zelf maken (simpel in jouw setup)  
-- Je moet bewust nadenken over structuur & opdeling
+- Component kan groter worden, maar heb ik proberen op te lossen door de grafieken in componenten te zetten
+- Je moet navigatiesturing zelf maken niet simpele  `<a>` tags
 
 ---
 
@@ -92,12 +88,12 @@ Ik heb gekeken naar:
 
 | Aspect                | Losse componenten | 1 Component + slides |
 |----------------------|------------------|----------------------|
-| Data behouden        | ❌ Vaak opnieuw laden | ⭐ Blijft actief       |
-| Flow / ervaring      | ❌ Fragmentarisch   | ⭐ Doorlopend verhaal |
-| Performance          | ❌ Meer mounts      | ⭐ Minder overhead     |
-| Layout               | ❌ Verspringt       | ⭐ Volledig consistent |
-| State-management     | ❌ Stores/props     | ⭐ Interne state       |
-| Geschikt voor storytelling | ❌ Niet echt | ⭐ Ja, perfect |
+| Data behouden        | ❌ Vaak opnieuw laden | ➕ Blijft actief       |
+| Flow / ervaring      | ❌ losse pagina's   | ➕ Doorlopend verhaal |
+| Snelheid          | ❌ Meer laden      | ➕ Minder overhead     |
+| Layout               | ❌ Verspringt       | ➕ Volledig consistent |
+| State-management     | ❌ Stores/props     | ➕ Interne state       |
+| Geschikt voor storytelling | ❌ Niet echt | ➕ Ja, perfect |
 
 ---
 
@@ -105,14 +101,14 @@ Ik heb gekeken naar:
 
 Ik heb gekozen voor **één component met meerdere slides** omdat deze aanpak het beste past bij:
 
-- de doorlopende **dashboard-flow**  
-- het feit dat bijna alle data **hergebruikt** wordt  
-- het belang van een **snelle, soepele ervaring**  
-- een **visueel consistent** ontwerp  
-- **weinig state-complexiteit**  
+- De doorlopende **dashboard-flow**  
+- Het feit dat bijna alle data **hergebruikt** kan worden
+- Het belang van een **snelle, soepele ervaring**  
+- Een **visueel consistent** ontwerp  
+- **Simplistisch**  
 
 Door alles binnen één component te houden voelen de slides als hoofdstukken van dezelfde presentatie.  
-Dat maakt de ervaring intuïtiever, rustiger en sneller — precies wat een dashboard nodig heeft.
+Dat maakt de ervaring makkelijker, rustiger en sneller — precies wat een dashboard nodig heeft.
 
 ---
 
@@ -128,14 +124,14 @@ Dat maakt de ervaring intuïtiever, rustiger en sneller — precies wat een dash
 - De component wordt groot → opsplitsen in subcomponents helpt, maar kan nog verder  
 - Sommige stukken slide-logica kunnen generieker  
 - De slide-navigatie kan uitbreidbaarder (bijv. keyboard, gestures)
+- De data kan nog meer hergebruikt worden
 
 ### 🎯 Wat ik heb geleerd
 Deze keuze heeft mij geholpen om bewust na te denken over:
 
-- hoe je UI-structuur impact heeft op gebruikservaring  
-- waarom state-management eenvoudiger kan dan ik dacht  
-- hoe je data tussen verschillende visualisaties logisch kunt hergebruiken  
-- hoe je ontwerp en techniek samenkomen in één consistente flow
+- Hoe je UI-structuur impact heeft op gebruikservaring  
+- Hoe je data tussen verschillende visualisaties logisch kunt hergebruiken  
+- Hoe je ontwerp en techniek samenkomen in een flow
 
 Uiteindelijk bleek één slide-component niet alleen de meest logische optie,  
 maar ook de optie die het dashboard technisch en visueel het sterkst maakte.

@@ -123,3 +123,211 @@ Daarom toon ik duidelijke foutmeldingen, gebruik ik loading states en leg ik in 
 
 **Kortom:** de Steam API is een krachtige bron, maar niet 100% betrouwbaar.  
 Door zelf data-validatie en fallback-controls toe te voegen heb ik ervoor gezorgd dat mijn dashboard toch stabiel, bruikbaar en begrijpelijk blijft.
+
+
+
+## 🧱 Architectuur & datastromen
+
+Om duidelijk te maken **waar de data vandaan komt** en **hoe de app is opgebouwd**, hieronder een visueel overzicht van de structuur.
+
+---
+
+### 🔗 Datastroom: van gebruiker tot Steam API
+
+```text
+  [ Gebruiker in browser ]
+            │
+            ▼
+  Svelte pagina met slides
+  (+page.svelte: slide 1 t/m 9)
+            │
+            ▼
+   Allemaal een eigen API-endpoint (server)
+   /api/profile
+   /api/topGames
+   /api/genres
+   /api/achievements
+   /api/friendsStats
+   /api/hiddenGems
+   /api/libraryValue
+   /api/ownedGamesSimple
+            │
+            ▼
+   🔧 steamApi helper (steamApi.js)
+   - bouwt URLs
+   - voegt API key toe
+   - handelt errors af
+            │
+            ▼
+   🌐 Externe APIs
+   - https://api.steampowered.com      (Steam Web API)
+   - https://store.steampowered.com/api (Steam Store API)
+   - https://shared.akamai.steamstatic.com (afbeeldingen/icons)
+```
+
+## 📁 Basisstructuur van de app
+
+```text
+TechTrackJamieBuffing/
+├─ .env                      ← STEAM_API_KEY, DEFAULT_STEAM_ID
+├─ package.json              ← dependencies & scripts
+├─ package-lock.json
+├─ svelte.config.js
+├─ vite.config.js
+├─ src/
+│  ├─ app.html               ← HTML-template voor Svelte
+│  ├─ lib/
+│  │  ├─ assets/
+│  │  │  └─ steam.png        ← logo/beeldmateriaal
+│  │  ├─ slides/
+│  │  │  ├─ slide1.svelte    ← slide 1: profiel / overview
+│  │  │  ├─ slide2.svelte    ← slide 2: top games
+│  │  │  ├─ slide3.svelte    ← slide 3: genres
+│  │  │  ├─ slide4.svelte    ← slide 4: achievements
+│  │  │  ├─ slide5.svelte    ← slide 5: friends stats
+│  │  │  ├─ slide6.svelte    ← slide 6: achievements deep dive
+│  │  │  ├─ slide7.svelte    ← slide 7: hidden gems
+│  │  │  ├─ slide8.svelte    ← slide 8: library value
+│  │  │  └─ slide9.svelte    ← slide 9: owned games
+│  │  ├─ components/
+│  │  │  ├─ slide2.1.svelte  ← subcomponenten voor slides
+│  │  │  ├─ slide2.2.svelte
+│  │  │  ├─ slide3.1.svelte
+│  │  │  ├─ slide4.1.svelte
+│  │  │  ├─ slide5.1.svelte
+│  │  │  ├─ slide6.1.svelte
+│  │  │  ├─ slide7.1.svelte
+│  │  │  ├─ slide8.1.svelte
+│  │  │  └─ slide9.1.svelte
+│  │  ├─ server/
+│  │  │  └─ steamApi.js      ← alle calls naar de Steam API
+│  │  ├─ presetSteamIds.js   ← lijst met voorbeeld-accounts
+│  │  └─ slideCache.js       ← caching van data per slide
+│  ├─ routes/
+│  │  ├─ +layout.svelte      ← basislayout voor alle slides
+│  │  ├─ +layout.server.js   ← server-side layout logic (bijv. sessie)
+│  │  ├─ +page.svelte        ← hoofd-dashboard (navigatie tussen slides)
+│  │  ├─ +page.js            ← laadt data aan de clientkant (indien nodig)
+│  │  ├─ api/                ← eigen API-laag
+│  │  │  ├─ profile/+server.js          ← /api/profile
+│  │  │  ├─ topGames/+server.js         ← /api/topGames
+│  │  │  ├─ genres/+server.js           ← /api/genres
+│  │  │  ├─ achievements/+server.js     ← /api/achievements
+│  │  │  ├─ friendsStats/+server.js     ← /api/friendsStats
+│  │  │  ├─ hiddenGems/+server.js       ← /api/hiddenGems
+│  │  │  ├─ libraryValue/+server.js     ← /api/libraryValue
+│  │  │  └─ ownedGamesSimple/+server.js ← /api/ownedGamesSimple
+│  │  ├─ auth/
+│  │  │  └─ steam/
+│  │  │     ├─ +server.js               ← Steam login
+│  │  │     ├─ logout/+server.js        ← Steam logout
+│  │  │     └─ return/+server.js        ← Steam callback / return
+│  └─ style/
+│     └─ global.css           ← globale styling + theming
+|
+├─ TechTrackJamieBuffing.wiki/ ← documentatie (GitHub Wiki)
+│  ├─ .git/                   ← aparte Git repo voor de wiki
+│  ├─ Api-list.md
+│  ├─ Coding-standards.md
+│  ├─ Gebruik-van-AI.md
+│  ├─ Het-werken-met-de-data.md
+│  ├─ Home.md
+│  ├─ Niet-mijn-code.md
+│  ├─ Onderzoek.md
+│  ├─ Uitgelichte-ontwerpkeuze.md
+│  ├─ _Footer.md
+│  └─ _Sidebar.md
+```
+
+## 📁 Volledige projectstructuur
+
+```text
+TechTrackJamieBuffing/
+├─ .env
+├─ .git/                      ← Git metadata
+├─ .gitignore
+├─ .npmrc
+├─ .svelte-kit/               ← SvelteKit build/cache bestanden
+├─ .vercel/                   ← Vercel config & deploy info
+├─ README.md
+├─ TechTrackJamieBuffing.wiki/
+│  ├─ .git/                   ← aparte Git repo voor de wiki
+│  ├─ Api-list.md
+│  ├─ Coding-standards.md
+│  ├─ Gebruik-van-AI.md
+│  ├─ Het-werken-met-de-data.md
+│  ├─ Home.md
+│  ├─ Niet-mijn-code.md
+│  ├─ Onderzoek.md
+│  ├─ Uitgelichte-ontwerpkeuze.md
+│  ├─ _Footer.md
+│  └─ _Sidebar.md
+├─ jsconfig.json
+├─ node_modules/              ← alle npm dependencies
+├─ package-lock.json
+├─ package.json
+├─ src/
+│  ├─ app.html
+│  ├─ lib/
+│  │  ├─ assets/
+│  │  │  └─ steam.png
+│  │  ├─ components/
+│  │  │  ├─ slide2.1.svelte
+│  │  │  ├─ slide2.2.svelte
+│  │  │  ├─ slide3.1.svelte
+│  │  │  ├─ slide4.1.svelte
+│  │  │  ├─ slide5.1.svelte
+│  │  │  ├─ slide6.1.svelte
+│  │  │  ├─ slide7.1.svelte
+│  │  │  ├─ slide8.1.svelte
+│  │  │  └─ slide9.1.svelte
+│  │  ├─ presetSteamIds.js
+│  │  ├─ server/
+│  │  │  └─ steamApi.js       ← centrale helper voor Steam API calls
+│  │  ├─ slideCache.js
+│  │  └─ slides/
+│  │     ├─ slide1.svelte
+│  │     ├─ slide2.svelte
+│  │     ├─ slide3.svelte
+│  │     ├─ slide4.svelte
+│  │     ├─ slide5.svelte
+│  │     ├─ slide6.svelte
+│  │     ├─ slide7.svelte
+│  │     ├─ slide8.svelte
+│  │     └─ slide9.svelte
+│  ├─ routes/
+│  │  ├─ +layout.server.js
+│  │  ├─ +layout.svelte
+│  │  ├─ +page.js
+│  │  ├─ +page.svelte         ← hoofd-dashboard met alle slides
+│  │  ├─ api/
+│  │  │  ├─ achievements/
+│  │  │  │  └─ +server.js     ← /api/achievements
+│  │  │  ├─ friendsStats/
+│  │  │  │  └─ +server.js     ← /api/friends-stats
+│  │  │  ├─ genres/
+│  │  │  │  └─ +server.js     ← /api/genres
+│  │  │  ├─ hiddenGems/
+│  │  │  │  └─ +server.js     ← /api/hidden-gems
+│  │  │  ├─ libraryValue/
+│  │  │  │  └─ +server.js     ← /api/library-value
+│  │  │  ├─ ownedGamesSimple/
+│  │  │  │  └─ +server.js     ← /api/owned-games-simple
+│  │  │  ├─ profile/
+│  │  │  │  └─ +server.js     ← /api/profile
+│  │  │  └─ topGames/
+│  │  │     └─ +server.js     ← /api/top-games
+│  │  ├─ auth/
+│  │  │  └─ steam/
+│  │  │     ├─ +server.js     ← /auth/steam (login)
+│  │  │     ├─ logout/
+│  │  │     │  └─ +server.js  ← /auth/steam/logout
+│  │  │     └─ return/
+│  │  │        └─ +server.js  ← /auth/steam/return (callback)
+│  └─ style/
+│     └─ global.css           ← globale styling
+├─ static/
+│  └─ robots.txt
+├─ svelte.config.js
+└─ vite.config.js
+```
